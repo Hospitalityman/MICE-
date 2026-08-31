@@ -7,6 +7,7 @@ import '../widgets/department_card.dart';
 import '../widgets/primary_cta_button.dart';
 import 'department_detail_screen.dart';
 import 'application_form_screen.dart';
+import 'admin_login_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -102,6 +103,18 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const SparkleBadge(text: '추가모집 OPEN', color: AppColors.yellow),
+        IconButton(
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const AdminLoginScreen()),
+          ),
+          icon: Icon(
+            Icons.admin_panel_settings_outlined,
+            color: Colors.white.withValues(alpha: 0.35),
+            size: 20,
+          ),
+          tooltip: '관리자',
+        ),
       ],
     );
   }
