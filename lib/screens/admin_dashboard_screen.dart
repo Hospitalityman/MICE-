@@ -97,18 +97,20 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
       for (final d in Department.all)
         d.name: _applications.where((a) => a.department == d.name).length,
     };
+    final cards = [
+      _summaryCard('전체', '$total명', AppColors.pink),
+      ...Department.all.map(
+        (d) => _summaryCard(d.name, '${counts[d.name] ?? 0}명', d.color),
+      ),
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
       child: Row(
         children: [
-          _summaryCard('전체', '$total명', AppColors.pink),
-          const SizedBox(width: 8),
-          ...Department.all.map(
-            (d) => Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: _summaryCard(d.name, '${counts[d.name] ?? 0}명', d.color),
-            ),
-          ),
+          for (int i = 0; i < cards.length; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            cards[i],
+          ],
         ],
       ),
     );
