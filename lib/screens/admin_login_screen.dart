@@ -15,7 +15,7 @@ class AdminLoginScreen extends StatefulWidget {
 }
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
-  static const String _adminPassword = 'mice2025';
+  static const String _adminPassword = '2483123';
 
   final _controller = TextEditingController();
   String? _error;
